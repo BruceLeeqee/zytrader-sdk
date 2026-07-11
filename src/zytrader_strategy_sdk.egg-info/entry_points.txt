@@ -1,0 +1,2 @@
+[console_scripts]
+zybt = zytrader_strategy_sdk.runner:main
