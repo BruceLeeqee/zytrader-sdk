@@ -178,6 +178,7 @@ class Trade:
     amount: float  # 数量 × 价格
     commission: float = 0.0
     stamp_tax: float = 0.0
+    realized_pnl: float = 0.0   # 已实现盈亏（卖出时计算）
     trade_date: date | None = None
     timestamp: datetime | None = None
 
