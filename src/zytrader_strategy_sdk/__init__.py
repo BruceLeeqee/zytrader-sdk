@@ -14,7 +14,7 @@ ZyTrader 策略 SDK — 可通过 pip 安装的策略开发工具包。
             ...
 """
 
-__version__ = "0.1.0"
+__version__ = "0.3.0"
 
 # 协议与类型
 from .protocol import StrategyProtocol, StrategyContext
@@ -51,6 +51,9 @@ from .indicators import (
     cross_above,
     cross_below,
 )
+
+# 因子引擎 (21 技术因子 — 策略与定时任务共用的一套计算公式)
+from .factors.factor_engine import compute_all_factors, enrich_batch
 
 # 工具
 from .decorators import strategy, is_strategy
@@ -97,6 +100,9 @@ __all__ = [
     "atr",
     "cross_above",
     "cross_below",
+    # 因子引擎
+    "compute_all_factors",
+    "enrich_batch",
     # 工具
     "strategy",
     "is_strategy",
