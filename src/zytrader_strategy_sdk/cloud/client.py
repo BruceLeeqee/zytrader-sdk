@@ -13,7 +13,11 @@ class CloudClient:
         result = client.run_backtest("strategy.py", start="2020-01-01", end="2025-12-31")
     """
 
-    def __init__(self, api_key: str = "", base_url: str = "https://api.zytrader.com"):
+    def __init__(self, api_key: str = "", base_url: str | None = None):
+        import os
+        # base_url 优先级: 显式参数 > 环境变量 ZYTRADER_API_URL > 本地 trading 默认
+        if base_url is None:
+            base_url = os.environ.get("ZYTRADER_API_URL", "http://localhost:8901")
         self.api_key = api_key
         self.base_url = base_url.rstrip("/")
 
